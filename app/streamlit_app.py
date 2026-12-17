@@ -39,7 +39,7 @@ def require_key() -> None:
 
 
 def reset_results() -> None:
-    for key in ("reports", "chat_history", "chat_items", "bullets"):
+    for key in ("reports", "chat_history", "chat_items", "bullets", "optimization_results"):
         st.session_state.pop(key, None)
 
 
@@ -85,7 +85,7 @@ with st.sidebar:
             st.text(resume.redaction.text[:3000])
 
 # ----------------------------------------------------------------------------- main tabs
-tab_match, tab_tailor, tab_chat, tab_guard = st.tabs(["Matches", "Tailor my resume", "Ask SkillBridge", "Guardrails"])
+tab_match, tab_tailor, tab_optimize, tab_chat, tab_guard = st.tabs(["Matches", "Tailor my resume", "Resume Optimization", "Ask SkillBridge", "Guardrails"])
 
 if not resume:
     with tab_match:
@@ -167,6 +167,188 @@ else:
                         st.markdown(f"- ~~{b.text}~~  \n  *{b.reason}*")
             if not bullets:
                 st.info("No requirements are met or partially met for this posting, so there is nothing truthful to reframe.")
+
+
+    # ------------------------------------------------------------------ optimization
+    with tab_optimize:
+        st.header("Resume Optimization")
+
+        st.caption(
+            "Identify the most useful resume improvements "
+            "and refine recommendations using verified evidence."
+        )
+
+        if not reports:
+            st.info("No matching job postings available.")
+        else:
+            optimization_target = st.selectbox(
+                "Select a target role",
+                list(reports),
+                key="optimization_target",
+                format_func=lambda j: (
+                    f"{reports[j].title} at {reports[j].company}"
+                )
+            )
+
+            plan = sb.optimize_resume(
+                resume,
+                optimization_target,
+                reports[optimization_target]
+            )
+
+            st.metric(
+                "Job match score",
+                f"{plan.match_score:.0%}"
+            )
+
+            st.subheader("Prioritized improvement plan")
+
+            recommendations = pd.DataFrame([
+                {
+                    "Requirement": item.requirement,
+                    "Type": item.requirement_kind,
+                    "Status": item.match_status,
+                    "Priority": {
+                        3: "High",
+                        2: "Medium",
+                        1: "Low"
+                    }[item.priority],
+                    "Recommended action": item.action,
+                    "Recommendation": item.recommendation,
+                    "Resume evidence": item.evidence or "None"
+                }
+                for item in plan.recommendations
+            ])
+
+            st.dataframe(
+                recommendations,
+                hide_index=True,
+                width="stretch"
+            )
+
+            st.subheader("Iterative recommendation refinement")
+
+            retry_limit = st.slider(
+                "Maximum revision attempts",
+                min_value=1,
+                max_value=3,
+                value=2
+            )
+
+            if st.button(
+                "Generate optimized resume bullets",
+                type="primary"
+            ):
+                with st.spinner(
+                    "Generating, validating and refining recommendations..."
+                ):
+                    results = sb.refine_recommendations(
+                        resume,
+                        optimization_target,
+                        reports[optimization_target],
+                        max_retries=retry_limit
+                    )
+
+                    st.session_state.optimization_results = (
+                        optimization_target,
+                        results
+                    )
+
+            saved = st.session_state.get(
+                "optimization_results"
+            )
+
+            if saved and saved[0] == optimization_target:
+
+                results = saved[1]
+
+                initial = sum(
+                    r.initially_supported for r in results
+                )
+
+                final = sum(
+                    r.accepted for r in results
+                )
+
+                recovered = sum(
+                    r.accepted and not r.initially_supported
+                    for r in results
+                )
+
+                c1, c2, c3 = st.columns(3)
+
+                c1.metric("Initially accepted", initial)
+                c2.metric("Finally accepted", final)
+                c3.metric("Recovered bullets", recovered)
+
+                if not results:
+                    st.info(
+                        "No evidence-supported recommendations "
+                        "were generated for this role."
+                    )
+
+                for result in results:
+
+                    st.divider()
+
+                    st.markdown(
+                        f"**Target requirement:** "
+                        f"{result.target_requirement}"
+                    )
+
+                    if result.accepted:
+                        st.success(result.final_text)
+
+                        if result.evidence:
+                            st.caption("Supporting resume evidence")
+                            for evidence in result.evidence:
+                                st.write(evidence)
+
+                    else:
+                        st.warning(
+                            "Recommendation withheld because "
+                            "validation was unsuccessful."
+                        )
+
+                    with st.expander(
+                        "View original draft and validation history"
+                    ):
+
+                        st.caption(
+                            "Diagnostic drafts may contain "
+                            "unsupported claims. Do not use them."
+                        )
+
+                        st.markdown("**Original draft**")
+                        st.text(result.original_text)
+
+                        for attempt in result.attempts:
+
+                            st.markdown(
+                                f"**Attempt {attempt.attempt}**"
+                            )
+
+                            st.write(
+                                "Validation feedback:",
+                                attempt.validation_feedback
+                            )
+
+                            st.text(attempt.revised_text)
+
+                            st.write(
+                                "Revision explanation:",
+                                attempt.revision_explanation
+                            )
+
+                            st.write(
+                                "Validation result:",
+                                attempt.validation_result
+                            )
+
+                            if attempt.accepted:
+                                st.success("Passed validation")
+                            else:
+                                st.error("Failed validation")
 
     # ------------------------------------------------------------------ chat
     with tab_chat:

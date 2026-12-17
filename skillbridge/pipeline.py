@@ -24,6 +24,10 @@ from .resume_io import evidence_lines
 from .schemas import CheckedBullet, JobProfile, MatchReport
 from .store import PostingIndex
 
+from .optimization import OptimizationPlan, build_optimization_plan
+from .refinement import RefinementResult, refine_bullet
+
+
 
 @dataclass
 class Posting:
@@ -128,6 +132,52 @@ class SkillBridge:
         self.log("groundedness", "rejected" if rejected else "pass",
                  f"{job_id}: {len(bullets) - len(rejected)} kept, {len(rejected)} rejected")
         return bullets
+
+
+    # ------------------------------------------------------------------ optimization
+
+    def optimize_resume(
+        self,
+        resume: ResumeAnalysis,
+        job_id: str,
+        report: MatchReport | None = None
+    ) -> OptimizationPlan:
+        """Build a prioritized resume improvement plan."""
+
+        report = report or self.report(resume, job_id)
+        return build_optimization_plan(report)
+
+    def refine_recommendations(
+        self,
+        resume: ResumeAnalysis,
+        job_id: str,
+        report: MatchReport | None = None,
+        max_retries: int = 2
+    ) -> list[RefinementResult]:
+        """Generate, validate and refine resume recommendations."""
+
+        bullets = self.tailor(resume, job_id, report)
+
+        results = [
+            refine_bullet(bullet, resume, max_retries)
+            for bullet in bullets
+        ]
+
+        recovered = sum(
+            r.accepted and not r.initially_supported
+            for r in results
+        )
+
+        accepted = sum(r.accepted for r in results)
+
+        self.log(
+            "recommendation_refinement",
+            "complete",
+            f"{job_id}: {accepted} accepted, "
+            f"{recovered} recovered through refinement"
+        )
+
+        return results
 
     # ------------------------------------------------------------------ user-pasted postings
     def add_posting(self, description: str, title: str = "", company: str = "") -> tuple[str | None, str]:

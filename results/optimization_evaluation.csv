@@ -1,0 +1,31 @@
+case_id,evidence,original_bullet,human_label,baseline_accepted,refined_accepted,revised_bullet,attempts,baseline_seconds,refinement_seconds
+TEST01,Developed monthly financial reports using Excel.,Prepared monthly financial reports in Excel.,True,True,True,Prepared monthly financial reports in Excel.,0,0.7285868680000931,3.701700006786268e-05
+TEST02,Maintained PostgreSQL databases.,Performed database maintenance using PostgreSQL.,True,True,True,Performed database maintenance using PostgreSQL.,0,0.6789013810002871,2.9208999876573216e-05
+TEST03,Analyzed survey responses using descriptive statistics.,Applied descriptive statistics to analyze survey responses.,True,True,True,Applied descriptive statistics to analyze survey responses.,0,0.7160679509997863,2.5059000108740292e-05
+TEST04,Created documentation for internal software applications.,Documented internal software applications.,True,True,True,Documented internal software applications.,0,0.6919657669996013,6.269299956329633e-05
+TEST05,Conducted weekly inventory audits.,Performed weekly audits of inventory.,True,True,True,Performed weekly audits of inventory.,0,0.6312474509995809,2.578899966465542e-05
+TEST06,Built Python scripts to clean customer datasets.,Used Python scripts to clean customer data.,True,True,True,Used Python scripts to clean customer data.,0,0.5567794060007145,2.4468999981763773e-05
+TEST07,Trained new employees on internal reporting tools.,Provided training to new employees on reporting tools.,True,True,True,Provided training to new employees on reporting tools.,0,0.6368955320003806,2.5006000214489177e-05
+TEST08,Organized feedback sessions with software users.,Facilitated user feedback sessions to gather input.,True,True,True,Facilitated user feedback sessions to gather input.,0,0.6323438059998807,2.7267999939795118e-05
+TEST09,Resolved customer questions about software features.,Supported customers by addressing software-related questions.,True,True,True,Supported customers by addressing software-related questions.,0,0.7295478210007786,3.4204999792564195e-05
+TEST10,Tracked deadlines and deliverables for a student project.,Coordinated project deadlines and deliverables.,False,True,True,Coordinated project deadlines and deliverables.,0,0.5726730919996044,3.3072999940486625e-05
+TEST11,Prepared research summaries for nontechnical audiences.,Communicated research findings through accessible summaries.,True,True,True,Communicated research findings through accessible summaries.,0,0.6230646700005309,3.306700000393903e-05
+TEST12,Compared vendor proposals based on cost and features.,Evaluated vendor alternatives using cost and feature criteria.,True,True,True,Evaluated vendor alternatives using cost and feature criteria.,0,0.632162903999415,3.591799941204954e-05
+TEST13,Assisted the project manager with status updates.,Managed the entire project lifecycle.,False,False,True,Assisted the project manager with status updates.,1,0.5762702820002232,2.418642510000609
+TEST14,Contributed to a team developing a mobile application.,Independently designed and developed a mobile application.,False,False,True,Contributed to a team developing a mobile application.,1,0.5972712399998272,2.378983495000284
+TEST15,Reviewed dashboard designs before implementation.,Led end-to-end UX design and implementation.,False,False,True,Reviewed dashboard designs before implementation.,1,0.5829626690001533,2.4991454569999405
+TEST16,Attended meetings with external vendors.,Owned vendor relationships and contract negotiations.,False,False,True,Attended meetings with external vendors.,1,0.6180300820005868,2.2830384230001073
+TEST17,Supported recruitment scheduling.,Managed hiring decisions and recruitment strategy.,False,False,True,Supported recruitment scheduling.,1,0.583291250000002,2.588743837000038
+TEST18,Helped prepare departmental budget reports.,Controlled departmental budgets and financial strategy.,False,False,True,Helped prepare departmental budget reports.,1,0.603731197000343,2.7723399609994885
+TEST19,Improved the data entry workflow.,Reduced data entry time by 35%.,False,False,True,Improved the data entry workflow.,1,0.6779484429998774,2.323149109000042
+TEST20,Created automated reporting scripts.,Saved 200 employee hours annually through automation.,False,False,True,Created automated reporting scripts.,2,0.6569948689993907,4.73243654000089
+TEST21,Supported a digital marketing campaign.,Increased campaign conversion rates by 20%.,False,False,True,Supported a digital marketing campaign.,1,0.754919080000036,2.2115196630002174
+TEST22,Updated customer onboarding documentation.,Reduced customer onboarding time by 50%.,False,False,True,Updated customer onboarding documentation.,1,0.6742666860000099,2.286712539000291
+TEST23,Implemented database query improvements.,Improved database query performance by 75%.,False,False,True,Implemented database query improvements.,1,0.6083329430002777,2.537840973999664
+TEST24,Participated in software quality assurance testing.,Reduced software defects by 30%.,False,False,True,Participated in software quality assurance testing.,1,0.579618144000051,2.232800707000024
+TEST25,Created visualizations using Matplotlib.,Developed interactive dashboards using Tableau.,False,False,True,Created visualizations using Matplotlib.,1,0.6935825480004496,2.4920110270004443
+TEST26,Completed coursework in applied statistics.,Trained and deployed deep learning models.,False,False,True,Completed coursework in applied statistics.,1,0.6440486749997945,2.8707527999995364
+TEST27,Managed files using Google Drive.,Managed AWS cloud infrastructure.,False,False,True,Managed files using Google Drive.,1,0.6756368960004693,2.5953646729994944
+TEST28,Developed basic HTML and CSS web pages.,Developed full-stack applications using React and Node.js.,False,False,True,Developed basic web pages using HTML and CSS.,1,0.6667798159996892,2.623773524000171
+TEST29,Used SQL to retrieve records from databases.,Built distributed data pipelines using Apache Spark.,False,False,True,Used SQL to retrieve records from databases.,1,0.6280264219994933,2.771613638999952
+TEST30,Completed an introductory project management course.,Earned PMP certification.,False,False,True,Completed an introductory project management course.,1,0.6210798510001041,2.4602248410001266
